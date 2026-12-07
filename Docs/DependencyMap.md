@@ -47,7 +47,8 @@ QA|local-headless-Chrome/1440+390+320/8-routes-per-width|mock-Formspree-success+
 
 ## mercy-games-domain
 
-STATUS|2026-12-07|branch-preparation-only|old-live:zweibier-indie.de|target:mercygames.studio|registration+DNS+TLS+redirect+service-config-unverified.
+STATUS|2026-12-07|main:eeaa08c/GitHub-Pages-run47875780819-success|zweibier-indie.de/8-routes-HTTPS200+Mercy-Games|target:mercygames.studio/registered+authoritative-Cloudflare-NS-confirmed|target-TXT+address-records+Pages-binding+TLS+legacy-redirect-pending.
+PREFLIGHT|2026-12-07|nmc-claim-OPTIONS/both-origins-HTTP540/project-paused-before-domain-change|no-claim-or-resume|local-only-15-CORS-cases-PASS.
 GATE|register-target+confirm-email->GitHub-owner/Settings/Pages/verify-TXT->retain-TXT|no-target-trust-or-publication-before-ownership.
 ORIGIN|localStorage:lernen-progress+exam-history+playtest-receipts+Discord-consent=origin-bound|redirect-does-not-migrate|preserve-old-origin-access-for-lernen-and-existing-claims-before-redirect|never-forward-receipt-in-URL.
 SERVICES|after-ownership:Supabase/NMC_ALLOWED_ORIGINS-overrides-source-defaults->use-dual-list-in-no-more-cows-playtest.md->verify-OPTIONS-both-origins/no-live-claim|check-Formspree-domain-restrictions|retain-old-mail-DNS.
