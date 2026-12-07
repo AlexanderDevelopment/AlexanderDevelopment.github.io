@@ -1,6 +1,6 @@
-# dreadway.github.io
+# Mercy Games
 
-Static landing page for ZweiBier Indie.
+Static website for Mercy Games, published with GitHub Pages.
 
 ## Documentation
 

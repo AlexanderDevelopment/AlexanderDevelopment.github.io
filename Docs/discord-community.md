@@ -1,6 +1,6 @@
 # Discord Community
 
-The homepage Discord section is a consent-gated community card that links visitors to the public server invite:
+The Mercy Games homepage Discord section is a consent-gated community card that links visitors to the public server invite:
 
 - Invite URL: `https://discord.gg/sredy7UU63`
 - Invite code used for live requests: `sredy7UU63`

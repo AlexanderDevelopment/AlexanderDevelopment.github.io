@@ -36,3 +36,11 @@ BOUNDARY|no-runtime-import-of-learning-engine/no-learning-session-key-access/no-
 LIFETIME|cached-questions+byId-Map/module-DOM-handlers;1s-timer-updates-existing-timer-node/expiry-check-only/no-network-polling;history-render-after-submission-or-navigation;localStorage-not-transactional.
 REVIEW_BEFORE|4e33ef4/lernen-index+styles+copy+queue-engine+storage-handlers+data+tests+canonical-docs/direct-and-reverse-consumers-reviewed;no-MemPalace-in-website-repository.
 QA_AFTER|20Node-tests-PASS+syntax+desktop-and390px-mobile+complete33-answer-browser-flow+both-translation-languages+none+history-comparison+reload+two-tab-sync+learning-progress-preserved;60min-expiry-engine-controlled-time-only;production-run40778471200-success/HTTP200+source-content-parity+browser-setup-PASS;SOURCE_COMMIT:b17c4cfdafa08901d7b3c55a5f9c79e5478f1055.
+
+## mercy-games
+
+SOURCE|46cfd39|2026-12-07|GitHub-Pages/main|MemPalace:absent.
+BRAND|Mercy Games+MG|index+contact-success+dreadway+privacy-policy+epic-privacy-policy+no-more-cows-playtest|lernen/index+exam:footer-only.
+EDGE|index->Steam/Dreadway-developer-filter:Mercy%20Games+unchanged-direct-app-links|Discord:same-invite+updated-icon-after-consent|Formspree:same-endpoint+updated-subject->contact-success.
+PRESERVE|public-Gmail+existing-privacy-mailbox|BERG-grant-applicant+historical-decks|browser-storage-keys|external-store-listings.
+QA|local-headless-Chrome/1440+390+320/8-routes-per-width|mock-Formspree-success+Discord-opt-in|external-requests-blocked/fonts-fallback|27-lernen-tests-PASS.

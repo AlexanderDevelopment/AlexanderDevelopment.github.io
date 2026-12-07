@@ -75,7 +75,7 @@ async function fetchSteamApp(appId) {
   const response = await fetch(url, {
     headers: {
       Accept: "application/json",
-      "User-Agent": "ZweiBier-Indie-Site-Artwork-Updater/1.0"
+      "User-Agent": "Mercy-Games-Site-Artwork-Updater/1.0"
     }
   });
 

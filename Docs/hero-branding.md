@@ -2,14 +2,14 @@
 
 ## Overview
 
-The homepage hero in `index.html` is a single full-width branded stage instead of a split text-and-card layout. The main `ZweiBier Indie` heading now acts as a single-line wordmark with a softer neon-green glow instead of the older split two-line composition.
+The homepage hero in `index.html` is a single full-width branded stage instead of a split text-and-card layout. The main `Mercy Games` heading now acts as a single-line wordmark with a softer neon-green glow instead of the older split two-line composition.
 
 ## Implementation
 
 - `index.html` loads the `Space Grotesk` display font from Google Fonts for the brand wordmarks.
 - `.hero-shell` widens the hero beyond the default site container on desktop, then switches to explicit inline padding on smaller screens to keep the hero frame balanced on both sides.
 - `.hero-card` now acts as the full hero stage with a neutral atmospheric haze backdrop built from layered gradients.
-- `.hero-wordmark` is a single text node (`ZweiBier Indie`) with a light green fill, black stroke, and layered glow for a cleaner logo treatment.
+- `.hero-wordmark` is a single text node (`Mercy Games`) with a light green fill, black stroke, and layered glow for a cleaner logo treatment.
 - `.brand-wordmark` uses the same font family in the sticky header, but with a much lighter glow so the nav stays readable.
 
 ## Responsive Behavior
