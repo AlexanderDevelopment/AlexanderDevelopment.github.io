@@ -62,3 +62,7 @@ REDIRECT|legacy-apex-HTML/200->fixed-new-origin/location.replace(path+query+frag
 PRESERVE|old-origin/lernen/**+no-more-cows-playtest.html+logo/copied-from-73039d4|sync-future-changes-explicitly|localStorage-per-origin/no-automatic-transfer|no-receipt-in-URL.
 QA|live-Chrome/1440+390/home+five-games+logo+Safari-TV-trailer+contact-anchor|seven-old-routes-query+fragment|trainer+exam+claim-page-both-origins|TLS-16-host-IP-checks-PASS|27-local-lernen-tests-PASS.
 SERVICES|Supabase/nmc-claim-OPTIONS-both-origins-HTTP540/project-paused-before-and-after-transfer|on-reactivation-check-NMC_ALLOWED_ORIGINS-runtime-override|no-live-claim-or-Formspree-send|external-store-settings-unchanged.
+
+## Contact verification
+
+EDGE|index.html#contact-form->assets/community.js:focusin->challenges.cloudflare.com/turnstile->Formspree/mbdqwpyg:server-verification->contact-success.html|privacy-policy.html|Docs/contact-form.md.

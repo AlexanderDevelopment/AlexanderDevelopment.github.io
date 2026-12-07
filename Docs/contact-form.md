@@ -15,6 +15,10 @@ The homepage contact form in `index.html` submits to the Formspree endpoint `htt
 
 ## Abuse Protection
 
+FLOW|#contact-form:focusin->Cloudflare/Turnstile:explicit+managed+dark|compact<300px|FormData:cf-turnstile-response->Formspree:mbdqwpyg/CAPTCHA:Turnstile|Formshield:off.
+CONFIG|Mercy Games Contact:mercygames.studio|pre-clearance:off|public-sitekey:index.html|secret:Cloudflare->Formspree/Custom-Key-only|never-commit.
+FAIL|missing-token:block+retry|script-blocked:direct-mail|POST-error:keep-fields+reset-single-use-token|2xx:submission-accepted-only|delivery-check:Formspree/inbox+spam->recipient-mailbox.
+
 - Formspree form ID endpoint keeps the form destination separate from the public direct-contact email.
 - `_gotcha` honeypot catches simple bots.
 - The homepage script rejects submissions sent in under 4 seconds.

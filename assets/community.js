@@ -250,16 +250,67 @@ function initializeContactForm() {
   const statusNote = document.getElementById("form-status");
   const messageField = contactForm.querySelector('textarea[name="message"]');
   const submitButton = contactForm.querySelector('button[type="submit"]');
+  const verification = document.getElementById("contact-verification");
   const successUrl = new URL(
     contactForm.dataset.successUrl || "contact-success.html",
     window.location.href
   ).href;
 
-  if (!startedAtField || !statusNote || !messageField || !submitButton) {
+  if (!startedAtField || !statusNote || !messageField || !submitButton || !verification) {
+    console.error("Contact form initialization failed: missing form controls.");
     return;
   }
 
   startedAtField.value = String(Date.now());
+  const defaultNote = "Protected by Cloudflare Turnstile. Messages are processed by Formspree.";
+  const pendingNote = "Please complete the security check before sending.";
+  const failedNote = "The security check couldn't load. Try again or email us directly.";
+  let widgetId;
+  let loading = false;
+  statusNote.textContent = defaultNote;
+  submitButton.disabled = false;
+
+  function verificationFailed() {
+    statusNote.textContent = failedNote;
+  }
+
+  function loadVerification() {
+    if (!loading && widgetId === undefined) {
+      loading = true;
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.onerror = function () {
+        loading = false;
+        script.remove();
+        verificationFailed();
+      };
+      script.onload = function () {
+        verification.hidden = false;
+        try {
+          widgetId = window.turnstile.render(verification, {
+            sitekey: verification.dataset.sitekey,
+            theme: "dark",
+            size: verification.clientWidth < 300 ? "compact" : "flexible",
+            callback: function () {
+              if ([pendingNote, failedNote].includes(statusNote.textContent)) {
+                statusNote.textContent = defaultNote;
+              }
+            },
+            "error-callback": verificationFailed,
+            "unsupported-callback": verificationFailed
+          });
+        } catch (error) {
+          verificationFailed();
+          console.error("Unable to initialize contact verification.", error);
+        } finally {
+          loading = false;
+        }
+      };
+      document.head.append(script);
+    }
+  }
+
+  contactForm.addEventListener("focusin", loadVerification);
 
   contactForm.addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -283,25 +334,38 @@ function initializeContactForm() {
     }
 
     if (submitButton.disabled) {
+      console.debug("Contact request already in progress.");
+      return;
+    }
+
+    const data = new FormData(contactForm);
+    if (widgetId === undefined || !data.get("cf-turnstile-response")) {
+      if (statusNote.textContent !== failedNote) {
+        statusNote.textContent = pendingNote;
+      }
+      loadVerification();
       return;
     }
 
     submitButton.disabled = true;
     submitButton.setAttribute("aria-busy", "true");
     statusNote.textContent = "Sending your message...";
+    let accepted = false;
 
     try {
       const response = await fetch(contactForm.action, {
         method: "POST",
-        body: new FormData(contactForm),
+        body: data,
         headers: {
           Accept: "application/json"
         }
       });
 
       if (response.ok) {
+        accepted = true;
         contactForm.reset();
         startedAtField.value = String(Date.now());
+        statusNote.textContent = "Message submitted.";
         window.location.href = successUrl;
         return;
       }
@@ -328,8 +392,12 @@ function initializeContactForm() {
     } catch (error) {
       statusNote.textContent = "The message could not be sent because of a network error. Please try again.";
     } finally {
+      // Turnstile tokens can only be verified once, even if the response was lost.
       submitButton.disabled = false;
       submitButton.removeAttribute("aria-busy");
+      if (!accepted) {
+        window.turnstile.reset(widgetId);
+      }
     }
   });
 }
