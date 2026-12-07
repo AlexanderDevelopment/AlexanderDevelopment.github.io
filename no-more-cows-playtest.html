@@ -206,8 +206,8 @@
       --muted: #b6bfd2;
       --line: rgba(255, 255, 255, 0.15);
       --panel: rgba(9, 11, 18, 0.78);
-      --accent: #7cffc4;
-      --accent-2: #8aa8ff;
+      --accent: #ff6a5f;
+      --accent-2: #ff5146;
       --danger: #ff7f9d;
       --shadow: 0 24px 90px rgba(0, 0, 0, 0.48);
       --max: 1120px;
@@ -266,17 +266,7 @@
       letter-spacing: 0;
     }
 
-    .brand-mark {
-      display: grid;
-      width: 38px;
-      height: 38px;
-      place-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--accent);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
-    }
+    .studio-logo { width: min(128px, 34vw); height: auto; filter: url(#white-logo); }
 
     .back-link,
     footer a {
@@ -322,7 +312,7 @@
       position: absolute;
       inset: auto -8% -22% 22%;
       height: 280px;
-      background: radial-gradient(circle, rgba(124, 255, 196, 0.2), transparent 62%);
+      background: radial-gradient(circle, rgba(246, 65, 52, 0.2), transparent 62%);
       z-index: -1;
     }
 
@@ -409,7 +399,7 @@
       width: 100%;
       margin: 12px 0 10px;
       padding: 0 20px;
-      background: linear-gradient(135deg, rgba(124, 255, 196, 0.95), rgba(138, 168, 255, 0.9));
+      background: linear-gradient(135deg, rgba(246, 65, 52, 0.95), rgba(202, 54, 45, 0.9));
       color: #07100d;
       font-weight: 800;
     }
@@ -426,7 +416,7 @@
     .secondary-button:hover,
     .copy-button:hover {
       transform: translateY(-1px);
-      border-color: rgba(124, 255, 196, 0.55);
+      border-color: rgba(246, 65, 52, 0.55);
     }
 
     .primary-button:disabled {
@@ -448,7 +438,7 @@
     }
 
     .status[data-tone="success"] {
-      border-color: rgba(124, 255, 196, 0.36);
+      border-color: rgba(246, 65, 52, 0.36);
       color: var(--accent);
     }
 
@@ -569,11 +559,15 @@
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="white-logo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.25 -.88 -.12 1.15 0"/>
+    </filter>
+  </svg>
   <header>
     <div class="container nav">
       <a class="brand" href="index.html">
-        <span class="brand-mark">MG</span>
-        <span>Mercy Games</span>
+        <img class="studio-logo" src="assets/cinema/MercyGamesOriginal.png" width="613" height="255" alt="Mercy Games">
       </a>
       <a class="back-link" href="index.html">Back to website</a>
     </div>

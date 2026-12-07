@@ -45,9 +45,17 @@ EDGE|index->Steam/Dreadway-developer-filter:Mercy%20Games+unchanged-direct-app-l
 PRESERVE|public-Gmail+existing-privacy-mailbox|BERG-grant-applicant+historical-decks|browser-storage-keys|external-store-listings.
 QA|local-headless-Chrome/1440+390+320/8-routes-per-width|mock-Formspree-success+Discord-opt-in|external-requests-blocked/fonts-fallback|27-lernen-tests-PASS.
 
+## cinematic-studio
+
+BASE|eeaa08c|2026-12-07|approved-Cinematic-Studio+supplied-MercyGamesOriginal.png|Pages/main-current-CNAME-retained.
+EDGE|index->assets/studio.css+studio.js+cinema/*->5-local-panorama-cover-pairs+brand+fonts|collection->Steam-links+dialog+reel|data/steam-games.json->validated-modal-poster.
+EDGE|index->assets/community.js->Discord-consent+Formspree-checks->contact-success|privacy-policy/video-disclosure|five-root-secondary-pages->shared-original-logo.
+BOUNDARY|no-DNS-or-backend-change|no-pitch-or-lernen-edit|same-localStorage-consent-and-playtest-contracts.
+QA|headless-Chrome/320+390+820+1366+1440+1920|four-live-Steam-trailers+BERG-still|background-start-and-pause+modal-release|mock-Formspree-and-Discord|secondary-route-layout.
+
 ## mercy-games-domain
 
-STATUS|2026-12-07|main:eeaa08c/GitHub-Pages-run47875780819-success|zweibier-indie.de/8-routes-HTTPS200+Mercy-Games|target:mercygames.studio/registered+authoritative-Cloudflare-NS-confirmed|target-TXT+address-records+Pages-binding+TLS+legacy-redirect-pending.
+STATUS|2026-12-07|main:eeaa08c/GitHub-Pages-run47875780819-success|zweibier-indie.de/8-routes-HTTPS200+Mercy-Games|target:mercygames.studio/registered+authoritative-Cloudflare-NS-confirmed|TXT-matched-both-authoritative-NS+Google+Cloudflare-public-DNS|GitHub-owner-Verify+address-records+Pages-binding+TLS+legacy-redirect-pending.
 PREFLIGHT|2026-12-07|nmc-claim-OPTIONS/both-origins-HTTP540/project-paused-before-domain-change|no-claim-or-resume|local-only-15-CORS-cases-PASS.
 GATE|register-target+confirm-email->GitHub-owner/Settings/Pages/verify-TXT->retain-TXT|no-target-trust-or-publication-before-ownership.
 ORIGIN|localStorage:lernen-progress+exam-history+playtest-receipts+Discord-consent=origin-bound|redirect-does-not-migrate|preserve-old-origin-access-for-lernen-and-existing-claims-before-redirect|never-forward-receipt-in-URL.
