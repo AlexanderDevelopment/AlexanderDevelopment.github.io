@@ -6,7 +6,7 @@ Static website for Mercy Games, published with GitHub Pages.
 
 - BAMF learning app (Bavaria, Russian/English): `Docs/lernen.md`; direct route `/lernen/`; LiD mock exams with optional translation and result history at `/lernen/exam.html`.
 
-- Motion and fixed background notes: `Docs/site-motion.md`
+- Cinematic Studio previews and motion: `Docs/site-motion.md`
 - Public contact and social links: `Docs/social-links.md`
 - Steam game artwork cache and local refresh script: `Docs/steam-game-art.md`
 - NO MORE COWS closed playtest key claims: `Docs/no-more-cows-playtest.md`

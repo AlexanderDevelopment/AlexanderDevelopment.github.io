@@ -44,3 +44,11 @@ BRAND|Mercy Games+MG|index+contact-success+dreadway+privacy-policy+epic-privacy-
 EDGE|index->Steam/Dreadway-developer-filter:Mercy%20Games+unchanged-direct-app-links|Discord:same-invite+updated-icon-after-consent|Formspree:same-endpoint+updated-subject->contact-success.
 PRESERVE|public-Gmail+existing-privacy-mailbox|BERG-grant-applicant+historical-decks|browser-storage-keys|external-store-listings.
 QA|local-headless-Chrome/1440+390+320/8-routes-per-width|mock-Formspree-success+Discord-opt-in|external-requests-blocked/fonts-fallback|27-lernen-tests-PASS.
+
+## cinematic-studio
+
+BASE|eeaa08c|2026-12-07|approved-Cinematic-Studio+supplied-MercyGamesOriginal.png|Pages/main-current-CNAME-retained.
+EDGE|index->assets/studio.css+studio.js+cinema/*->5-local-panorama-cover-pairs+brand+fonts|collection->Steam-links+dialog+reel|data/steam-games.json->validated-modal-poster.
+EDGE|index->assets/community.js->Discord-consent+Formspree-checks->contact-success|privacy-policy/video-disclosure|five-root-secondary-pages->shared-original-logo.
+BOUNDARY|no-DNS-or-backend-change|no-pitch-or-lernen-edit|same-localStorage-consent-and-playtest-contracts.
+QA|headless-Chrome/320+390+820+1366+1440+1920|four-live-Steam-trailers+BERG-still|background-start-and-pause+modal-release|mock-Formspree-and-Discord|secondary-route-layout.

@@ -6,7 +6,7 @@ The homepage contact form in `index.html` submits to the Formspree endpoint `htt
 
 ## Files
 
-- `index.html` contains the form markup, the public email link, the Formspree endpoint, and the client-side anti-abuse checks.
+- `index.html` contains the form markup, the public email link, and the Formspree endpoint. `assets/community.js` runs the anti-abuse checks and handles responses.
 - `contact-success.html` is the local success page after a completed submission.
 - `privacy-policy.html` documents the third-party processing used by the form and must include a plain, clickable email address for privacy and data protection inquiries.
 
@@ -21,4 +21,4 @@ The homepage contact form in `index.html` submits to the Formspree endpoint `htt
 
 ## Changing Provider
 
-If the form provider changes again, update the endpoint and AJAX handling in `index.html`, adjust the legal wording in `privacy-policy.html`, and keep this note in sync.
+If the form provider changes again, update the endpoint in `index.html` and AJAX handling in `assets/community.js`, adjust the legal wording in `privacy-policy.html`, and keep this note in sync.

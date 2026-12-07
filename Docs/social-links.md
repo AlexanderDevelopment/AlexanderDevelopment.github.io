@@ -1,9 +1,6 @@
 # Public Contact Links
 
-The homepage exposes the studio public contact and social links in two places:
-
-- The contact section in `index.html`, where the links are presented as full contact rows.
-- The footer in `index.html`, where the same links are repeated in a compact row.
+OWNER|index.html/#contact|public-mailto+outbound-social-links|footer:home+privacy.
 
 ## Current URLs
 
@@ -21,6 +18,6 @@ If new social platforms are added or if any link becomes embedded content, updat
 
 ## Update Checklist
 
-- Update both the contact section and footer links in `index.html`.
+- Update the contact section in `index.html`.
 - Keep the provider list in `privacy-policy.html` in sync.
 - Keep this file and `Docs/README.md` in sync with the visible website links.
