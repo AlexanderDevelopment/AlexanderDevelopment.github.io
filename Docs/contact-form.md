@@ -2,6 +2,9 @@
 
 ## Overview
 
+COPY|index.html/#about+meta-description|independent-studio/multiplayer-co-op/no-location|#contact:studio-voice.
+NAV|#about/Get-in-touch->#contact-form|header/Contact->#contact|public-email-and-Formspree-endpoint-unchanged.
+
 The homepage contact form in `index.html` submits to the Formspree endpoint `https://formspree.io/f/mbdqwpyg` with JavaScript `fetch`, so visitors stay on `mercygames.studio` until the request is accepted. The contact section also exposes the public contact email `alexander.gamedev34@gmail.com` as a visible `mailto:` link for direct outreach and search indexing.
 
 ## Files

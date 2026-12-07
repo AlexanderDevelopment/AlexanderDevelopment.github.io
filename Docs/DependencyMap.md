@@ -55,7 +55,7 @@ QA|headless-Chrome/320+390+820+1366+1440+1920|four-live-Steam-trailers+BERG-stil
 
 ## mercy-games-domain
 
-STATUS|2026-12-07|main:eeaa08c/GitHub-Pages-run47875780819-success|zweibier-indie.de/8-routes-HTTPS200+Mercy-Games|target:mercygames.studio/registered+authoritative-Cloudflare-NS-confirmed|TXT-matched-both-authoritative-NS+Google+Cloudflare-public-DNS|GitHub-owner-Verify+address-records+Pages-binding+TLS+legacy-redirect-pending.
+STATUS|2026-12-07|main:eeaa08c/GitHub-Pages-run47875780819-success|zweibier-indie.de/8-routes-HTTPS200+Mercy-Games|target:mercygames.studio/registered+authoritative-Cloudflare-NS-confirmed|TXT-matched-both-authoritative-NS+Google+Cloudflare-public-DNS|GitHub-owner-Verified/user-confirmed|address-records+Pages-binding+TLS+legacy-redirect-pending.
 PREFLIGHT|2026-12-07|nmc-claim-OPTIONS/both-origins-HTTP540/project-paused-before-domain-change|no-claim-or-resume|local-only-15-CORS-cases-PASS.
 GATE|register-target+confirm-email->GitHub-owner/Settings/Pages/verify-TXT->retain-TXT|no-target-trust-or-publication-before-ownership.
 ORIGIN|localStorage:lernen-progress+exam-history+playtest-receipts+Discord-consent=origin-bound|redirect-does-not-migrate|preserve-old-origin-access-for-lernen-and-existing-claims-before-redirect|never-forward-receipt-in-URL.
