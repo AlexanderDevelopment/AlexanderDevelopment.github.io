@@ -1,5 +1,7 @@
 # Docs
 
+- [Mercy Games domain cutover](DependencyMap.md#mercy-games-domain) covers GitHub Pages, DNS, existing links and browser-local data.
+
 - [Lernen — Bayern](lernen.md) documents the bilingual BAMF trainer, its 20% retry queue, LiD mock exams with optional translation and result history, local progress and official data provenance.
 - [Dependency Map](DependencyMap.md) records reviewed dependencies for website additions.
 

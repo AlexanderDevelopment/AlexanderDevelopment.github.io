@@ -37,7 +37,7 @@ The screenshots are embedded as visual mood and concept proof, not treated as fi
 
 Hidden public HTML pitch page:
 
-`https://zweibier-indie.de/pitch/berg/`
+`https://mercygames.studio/pitch/berg/`
 
 Current editable PowerPoint deck:
 

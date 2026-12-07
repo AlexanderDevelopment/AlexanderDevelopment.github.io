@@ -1,4 +1,6 @@
 const DEFAULT_ALLOWED_ORIGINS = [
+  "https://mercygames.studio",
+  "https://www.mercygames.studio",
   "https://zweibier-indie.de",
   "https://www.zweibier-indie.de",
   "http://localhost:8080",

@@ -2,10 +2,10 @@
 
 ## Overview
 
-`no-more-cows-playtest.html` is a hidden, noindex claim page for the NO MORE COWS closed playtest. Email recipients should receive this shared campaign link:
+`no-more-cows-playtest.html` is a hidden, noindex claim page for the NO MORE COWS closed playtest. After [domain cutover](DependencyMap.md#mercy-games-domain), use this link for new recipients:
 
 ```text
-https://zweibier-indie.de/no-more-cows-playtest.html?invite=nmc-closed-playtest-2026
+https://mercygames.studio/no-more-cows-playtest.html?invite=nmc-closed-playtest-2026
 ```
 
 The page never contains Steam keys. It sends the invite token and an optional browser-saved receipt token to a Supabase Edge Function. The function calls a Postgres RPC that atomically reserves two unused keys and marks them as issued, so later visitors cannot receive the same keys.
@@ -55,7 +55,7 @@ npx.cmd supabase functions deploy nmc-claim --project-ref asameydhgajemivrcckb -
 ```text
 NMC_SUPABASE_SERVICE_ROLE_KEY=...
 NMC_CLAIM_HASH_SALT=long-random-secret
-NMC_ALLOWED_ORIGINS=https://zweibier-indie.de,https://www.zweibier-indie.de
+NMC_ALLOWED_ORIGINS=https://mercygames.studio,https://www.mercygames.studio,https://zweibier-indie.de,https://www.zweibier-indie.de
 ```
 
 `SUPABASE_URL` is provided automatically by Supabase Edge Functions. `NMC_SUPABASE_SERVICE_ROLE_KEY` must stay server-side only.

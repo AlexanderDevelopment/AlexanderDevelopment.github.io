@@ -2,10 +2,10 @@
 
 Epic Developer Portal may request a public application website and a public privacy policy URL for application review or product setup.
 
-Use these production URLs:
+Use these URLs after the [domain cutover](DependencyMap.md#mercy-games-domain) passes HTTPS checks:
 
-- Application website: `https://zweibier-indie.de/dreadway.html`
-- Privacy policy: `https://zweibier-indie.de/epic-privacy-policy.html`
+- Application website: `https://mercygames.studio/dreadway.html`
+- Privacy policy: `https://mercygames.studio/epic-privacy-policy.html`
 
 ## Application Website
 

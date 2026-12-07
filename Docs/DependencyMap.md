@@ -44,3 +44,13 @@ BRAND|Mercy Games+MG|index+contact-success+dreadway+privacy-policy+epic-privacy-
 EDGE|index->Steam/Dreadway-developer-filter:Mercy%20Games+unchanged-direct-app-links|Discord:same-invite+updated-icon-after-consent|Formspree:same-endpoint+updated-subject->contact-success.
 PRESERVE|public-Gmail+existing-privacy-mailbox|BERG-grant-applicant+historical-decks|browser-storage-keys|external-store-listings.
 QA|local-headless-Chrome/1440+390+320/8-routes-per-width|mock-Formspree-success+Discord-opt-in|external-requests-blocked/fonts-fallback|27-lernen-tests-PASS.
+
+## mercy-games-domain
+
+STATUS|2026-12-07|branch-preparation-only|old-live:zweibier-indie.de|target:mercygames.studio|registration+DNS+TLS+redirect+service-config-unverified.
+GATE|register-target+confirm-email->GitHub-owner/Settings/Pages/verify-TXT->retain-TXT|no-target-trust-or-publication-before-ownership.
+ORIGIN|localStorage:lernen-progress+exam-history+playtest-receipts+Discord-consent=origin-bound|redirect-does-not-migrate|preserve-old-origin-access-for-lernen-and-existing-claims-before-redirect|never-forward-receipt-in-URL.
+SERVICES|after-ownership:Supabase/NMC_ALLOWED_ORIGINS-overrides-source-defaults->use-dual-list-in-no-more-cows-playtest.md->verify-OPTIONS-both-origins/no-live-claim|check-Formspree-domain-restrictions|retain-old-mail-DNS.
+PUBLISH|coordinate-legacy-host-and-redirect-with-main/CNAME+GitHub-Pages-custom-domain|apex-A:185.199.108.153,185.199.109.153,185.199.110.153,185.199.111.153|www-CNAME:AlexanderDevelopment.github.io|DNS-only->certificate->Enforce-HTTPS.
+VERIFY|apex+www+deep-links+query+Epic-policy+playtest+pitch+lernen|old-host-301-preserve-path-and-query-except-origin-bound-routes|avoid-dangling-Pages-DNS|leave-unrelated-subdomains-unchanged|then-update-external-Steam-and-Epic-website-URLs.
+ROLLBACK|restore-old-Pages-binding+CNAME+DNS+disable-redirect|retain-dual-service-config-during-transition.

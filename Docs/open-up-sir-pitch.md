@@ -4,7 +4,7 @@
 
 Hidden publisher link:
 
-`https://zweibier-indie.de/pitch/open-up-sir/`
+`https://mercygames.studio/pitch/open-up-sir/`
 
 The page is intentionally not linked from `index.html` or the public footer. It includes:
 

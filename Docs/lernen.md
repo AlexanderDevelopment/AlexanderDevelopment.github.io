@@ -2,7 +2,7 @@
 
 AUTH|TL-option1/existing-site/browser-local-progress;German-question+italic-RU-or-EN-translation/aligned-bold-vocabulary;300general+10Bayern;independent-RU-or-EN-interface.
 STATUS|COMPLETE/SOURCE_CONTROLLED_LOCAL_BROWSER_AND_PRODUCTION_VERIFIED|SOURCE_BASE:df79e1c029631b22bb1b7c86466ad448a5c9f6f7|SOURCE_COMMIT:4fa15d435d0bae124b15136149ef040d796ab4c1.
-ROUTE|https://zweibier-indie.de/lernen/|HOST:existing-GitHub-Pages/main|DISCOVERY:direct-link/no-homepage-navigation-change/noindex-nofollow-noarchive-is-not-authentication.
+ROUTE|https://mercygames.studio/lernen/|HOST:existing-GitHub-Pages/main|DISCOVERY:direct-link/no-homepage-navigation-change/noindex-nofollow-noarchive-is-not-authentication.
 
 ## AAAK:DATA
 
