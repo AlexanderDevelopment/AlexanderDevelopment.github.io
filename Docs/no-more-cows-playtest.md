@@ -2,7 +2,9 @@
 
 ## Overview
 
-`no-more-cows-playtest.html` is a hidden, noindex claim page for the NO MORE COWS closed playtest. After [domain cutover](DependencyMap.md#mercy-games-domain), use this link for new recipients:
+`no-more-cows-playtest.html` is a hidden, noindex claim page for the NO MORE COWS closed playtest. The new link is listed below for use after service restoration.
+
+STATUS|2026-12-07|Supabase-paused/HTTP540|retain-original-zweibier-indie.de-links-for-prior-receipts|verify-both-origins-before-reopening.
 
 ```text
 https://mercygames.studio/no-more-cows-playtest.html?invite=nmc-closed-playtest-2026

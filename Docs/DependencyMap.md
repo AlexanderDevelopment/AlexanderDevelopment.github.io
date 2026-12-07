@@ -55,11 +55,10 @@ QA|headless-Chrome/320+390+820+1366+1440+1920|four-live-Steam-trailers+BERG-stil
 
 ## mercy-games-domain
 
-STATUS|2026-12-07|main:eeaa08c/GitHub-Pages-run47875780819-success|zweibier-indie.de/8-routes-HTTPS200+Mercy-Games|target:mercygames.studio/registered+authoritative-Cloudflare-NS-confirmed|TXT-matched-both-authoritative-NS+Google+Cloudflare-public-DNS|GitHub-owner-Verified/user-confirmed|address-records+Pages-binding+TLS+legacy-redirect-pending.
-PREFLIGHT|2026-12-07|nmc-claim-OPTIONS/both-origins-HTTP540/project-paused-before-domain-change|no-claim-or-resume|local-only-15-CORS-cases-PASS.
-GATE|register-target+confirm-email->GitHub-owner/Settings/Pages/verify-TXT->retain-TXT|no-target-trust-or-publication-before-ownership.
-ORIGIN|localStorage:lernen-progress+exam-history+playtest-receipts+Discord-consent=origin-bound|redirect-does-not-migrate|preserve-old-origin-access-for-lernen-and-existing-claims-before-redirect|never-forward-receipt-in-URL.
-SERVICES|after-ownership:Supabase/NMC_ALLOWED_ORIGINS-overrides-source-defaults->use-dual-list-in-no-more-cows-playtest.md->verify-OPTIONS-both-origins/no-live-claim|check-Formspree-domain-restrictions|retain-old-mail-DNS.
-PUBLISH|coordinate-legacy-host-and-redirect-with-main/CNAME+GitHub-Pages-custom-domain|apex-A:185.199.108.153,185.199.109.153,185.199.110.153,185.199.111.153|www-CNAME:AlexanderDevelopment.github.io|DNS-only->certificate->Enforce-HTTPS.
-VERIFY|apex+www+deep-links+query+Epic-policy+playtest+pitch+lernen|old-host-301-preserve-path-and-query-except-origin-bound-routes|avoid-dangling-Pages-DNS|leave-unrelated-subdomains-unchanged|then-update-external-Steam-and-Epic-website-URLs.
-ROLLBACK|restore-old-Pages-binding+CNAME+DNS+disable-redirect|retain-dual-service-config-during-transition.
+STATUS|2026-12-07|LIVE|mercygames.studio->AlexanderDevelopment/AlexanderDevelopment.github.io/main@c5eee11/Pages-run47934275399-success|owner-verified+keep-TXT.
+LEGACY|zweibier-indie.de->AlexanderDevelopment/zweibier-indie-legacy/main@b1cc4ea/Pages-run47934282713-success|separate-public-repository+independent-CNAME|retain-registration+mail-DNS.
+DNS|both-apex-A:185.199.108.153,185.199.109.153,185.199.110.153,185.199.111.153|www-CNAME:AlexanderDevelopment.github.io|DNS-only|HTTPS-enforced-both|www+HTTP->HTTPS-apex/301.
+REDIRECT|legacy-apex-HTML/200->fixed-new-origin/location.replace(path+query+fragment)|known-routes-noscript-refresh|404-fallback-keeps-path|cross-domain-transition-client-side/no-server-301.
+PRESERVE|old-origin/lernen/**+no-more-cows-playtest.html+logo/copied-from-73039d4|sync-future-changes-explicitly|localStorage-per-origin/no-automatic-transfer|no-receipt-in-URL.
+QA|live-Chrome/1440+390/home+five-games+logo+Safari-TV-trailer+contact-anchor|seven-old-routes-query+fragment|trainer+exam+claim-page-both-origins|TLS-16-host-IP-checks-PASS|27-local-lernen-tests-PASS.
+SERVICES|Supabase/nmc-claim-OPTIONS-both-origins-HTTP540/project-paused-before-and-after-transfer|on-reactivation-check-NMC_ALLOWED_ORIGINS-runtime-override|no-live-claim-or-Formspree-send|external-store-settings-unchanged.

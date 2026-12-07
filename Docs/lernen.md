@@ -4,6 +4,8 @@ AUTH|TL-option1/existing-site/browser-local-progress;German-question+italic-RU-o
 STATUS|COMPLETE/SOURCE_CONTROLLED_LOCAL_BROWSER_AND_PRODUCTION_VERIFIED|SOURCE_BASE:df79e1c029631b22bb1b7c86466ad448a5c9f6f7|SOURCE_COMMIT:4fa15d435d0bae124b15136149ef040d796ab4c1.
 ROUTE|https://mercygames.studio/lernen/|HOST:existing-GitHub-Pages/main|DISCOVERY:direct-link/no-homepage-navigation-change/noindex-nofollow-noarchive-is-not-authentication.
 
+LEGACY|https://zweibier-indie.de/lernen/|same-origin-progress+exam-history-remain-there|separate-copy:AlexanderDevelopment/zweibier-indie-legacy|no-cross-domain-state-sync.
+
 ## AAAK:DATA
 
 SOURCE|BAMF-official-online-Bayern-catalogue/verified2026-10-28/all310-answer-orders+correct-indices;official-PDF-2025-05-07/question-text-with-PDF-extraction-spacing-repaired;online-text-stems-override-PDF-where-present.
