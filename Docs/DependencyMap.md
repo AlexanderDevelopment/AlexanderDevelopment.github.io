@@ -66,3 +66,11 @@ SERVICES|Supabase/nmc-claim-OPTIONS-both-origins-HTTP540/project-paused-before-a
 ## Contact verification
 
 EDGE|index.html#contact-form->assets/community.js:focusin->challenges.cloudflare.com/turnstile->Formspree/mbdqwpyg:server-verification->contact-success.html|privacy-policy.html|Docs/contact-form.md.
+
+## game-ideas-poll
+
+ROUTE|/ideas/|ENTRY:ideas/index.html|unlisted/noindex|OWNER:Mercy-Games.
+EDGE|ideas/index.html->ideas/ideas.css+local-logo+Inter|Google-Forms/public-viewform:iframe+direct-link|privacy-policy.html.
+FORM|17-primary-concepts/RU/optional-linear-scales:0..5|anyone-with-link/no-login/no-email|public-results-summary:off.
+ADMIN|Google-Forms/Responses->private-linked-Google-Sheet|Рейтинг:mean-desc/count-desc/title-asc|real-zero:counted|skip:excluded|unrated:last.
+UPDATE|edit-existing-form-in-owner-Drive|new-questions-or-reordering:verify-response-header-mapping+ranking-range|replace-form:update-both-public-viewform-links|keep-admin-URLs-out-of-site.
