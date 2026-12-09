@@ -72,5 +72,7 @@ EDGE|index.html#contact-form->assets/community.js:focusin->challenges.cloudflare
 ROUTE|/ideas/|ENTRY:ideas/index.html|unlisted/noindex|OWNER:Mercy-Games.
 EDGE|ideas/index.html->ideas/ideas.css+local-logo+Inter|Google-Forms/public-viewform:iframe+direct-link|privacy-policy.html.
 FORM|17-primary-concepts/RU/optional-linear-scales:0..5|anyone-with-link/no-login/no-email|public-results-summary:off.
+FLOW|17-Google-Forms-sections/one-existing-rating-question-per-section|RU-description:genre+goal+player-roles+signature-mechanic|native-progress:1..17|next/back+skip-unrated|last-page:submit.
 ADMIN|Google-Forms/Responses->private-linked-Google-Sheet|Рейтинг:mean-desc/count-desc/title-asc|real-zero:counted|skip:excluded|unrated:last.
 UPDATE|edit-existing-form-in-owner-Drive|new-questions-or-reordering:verify-response-header-mapping+ranking-range|replace-form:update-both-public-viewform-links|keep-admin-URLs-out-of-site.
+QA|2026-12-09|production-embed:all-17-pages-in-source-order+four-description-blocks+six-rating-options-each|skip-and-back-navigation+last-submit-control|no-test-ballot.
