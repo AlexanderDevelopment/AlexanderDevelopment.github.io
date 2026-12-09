@@ -72,7 +72,8 @@ EDGE|index.html#contact-form->assets/community.js:focusin->challenges.cloudflare
 ROUTE|/ideas/|ENTRY:ideas/index.html|unlisted/noindex|OWNER:Mercy-Games.
 EDGE|ideas/index.html->ideas/ideas.css+local-logo+Inter|Google-Forms/public-viewform:iframe+direct-link|privacy-policy.html.
 FORM|17-primary-concepts/RU/optional-linear-scales:0..5|anyone-with-link/no-login/no-email|public-results-summary:off.
-FLOW|17-Google-Forms-sections/one-existing-rating-question-per-section|RU-description:genre+goal+player-roles+signature-mechanic|native-progress:1..17|next/back+skip-unrated|last-page:submit.
+FLOW|17-Google-Forms-sections/one-existing-rating-question-per-section|native-progress:1..17|next/back+skip-unrated|last-page:submit.
+COPY|17-primary-numbered-concepts/source-order|RU:full-original-wording+paragraphs+headings+lists+author-credit-as-present|exclude-internal-scores-and-reviewer-notes|stop-before-grant-pool.
 ADMIN|Google-Forms/Responses->private-linked-Google-Sheet|Рейтинг:mean-desc/count-desc/title-asc|real-zero:counted|skip:excluded|unrated:last.
 UPDATE|edit-existing-form-in-owner-Drive|new-questions-or-reordering:verify-response-header-mapping+ranking-range|replace-form:update-both-public-viewform-links|keep-admin-URLs-out-of-site.
-QA|2026-12-09|production-embed:all-17-pages-in-source-order+four-description-blocks+six-rating-options-each|skip-and-back-navigation+last-submit-control|no-test-ballot.
+QA|2026-12-09|production-embed:17-of-17-descriptions-match-source/486-paragraphs-including-177-list-items|six-rating-options-each+last-submit-control|no-test-ballot.
