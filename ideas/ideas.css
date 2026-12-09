@@ -28,7 +28,13 @@ header {
 }
 
 .brand { flex: 0 1 115px; }
-.brand img { display: block; width: 100%; height: auto; filter: brightness(0) invert(1); }
+.brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) contrast(2) invert(1);
+  mix-blend-mode: screen;
+}
 
 .direct {
   display: inline-flex;
