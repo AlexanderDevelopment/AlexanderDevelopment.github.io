@@ -9,17 +9,18 @@ The homepage contact form in `index.html` submits to the Formspree endpoint `htt
 
 ## Domain email forwarding
 
-MAIL|mercygames.studio|Cloudflare Email Routing/exact-address->verified studio Gmail|inbound only; replies use Gmail's sender address.
-OPS|Cloudflare/Compute/Email Service/Email Routing/mercygames.studio/Routing rules|check recipient+destination+Active; catch-all disabled.
+MAIL|alex@mercygames.studio -> Cloudflare Email Routing -> mercy-studio-mail/email -> owner SQLite inbox + forward(verified studio Gmail).
+OPS|Cloudflare/Compute/Email Service/Email Routing/mercygames.studio/Routing rules|exact address active -> Send to a Worker/mercy-studio-mail; catch-all disabled. Direct forwarding to the verified Gmail is the fallback route if the Worker is unavailable.
 DNS|apex MX->route1.mx.cloudflare.net,route2.mx.cloudflare.net,route3.mx.cloudflare.net|direct domain mail is independent of Formspree and the homepage mailto link.
 
-## Private outgoing mail
+## Private mailbox
 
 ENTRY|https://mail.mercygames.studio/ -> Cloudflare Access/Cloudflare login -> mercy-studio-mail|all traffic / Mercy Games mail owner / exact Gmail address; Worker rechecks trusted ctx.access identity.
-UI|_mail/compose.html + mail.css|desktop: compact From/To/Subject rows, plain-text editor, send and status in footer|mobile <=42rem: full-width window grows to dynamic viewport; Russian labels.
-FLOW|_mail/compose.html -> same-origin POST /send -> owner Outbox -> SMTP2GO email/send|fixed sender alex@mercygames.studio; plain text; replies follow existing MX forwarding.
-STATE|SQLite Durable Object retains request ID, outcome and time only; seven-day deduplication (cleanup on use); /status never submits mail. Unknown delivery -> inspect SMTP2GO Activity before composing again.
-OPS|run from _mail: node --test worker.test.mjs (Node 22.15+) / wrangler deploy --config wrangler.jsonc|workers.dev and previews off|SMTP2GO_API_KEY via Worker secret only; verify sender with provider; preserve apex mail routing.
+UI|_mail/compose.html + compose-js.txt + mail.css|Russian folder rail/list/reader; narrow screens switch list/detail; inbox/sent/drafts/trash; same-origin JSON mutations, server draft autosave with optimistic versions, restore to original folder.
+IN|Cloudflare MIME -> postal-mime -> text-only preview + original .eml with attachments in 256 KiB SQLite chunks; over 6 MiB -> preview first 512 KiB, full original available; undecodable -> original download. Store and Gmail forwarding both run; failures surface to routing. Dedup transport retries locally using sender, ID, date, subject and MIME-body digest.
+OUT|Outbox singleton -> EMAIL.send structured binding -> Cloudflare Email Sending|fixed sender alex@mercygames.studio. Reply-To preferred for replies. In-Reply-To/References from stored parent; only confirmed provider acceptance moves a draft into Sent. Unknown outcomes retain the draft and request lock; inspect Email Sending activity before manual resubmission.
+STATE|same OUTBOX binding, class and owner object as v1; additive mail/originals tables plus persistent sends request ledger. Gmail receives forwarded originals. Read flags, folder moves, drafts and sent state belong to the site.
+OPS|from _mail: npm ci --ignore-scripts; node --test worker.test.mjs (Node 22.15+); wrangler deploy --config wrangler.jsonc. workers.dev and previews off. Sending domain enabled at apex, bounce MX/SPF under cf-bounce, selector cf-bounce._domainkey, apex DMARC reject. Keep existing apex email-routing MX.
 
 ## Files
 

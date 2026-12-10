@@ -1,45 +1,324 @@
-const form = document.querySelector("form");
-const button = form.querySelector("button");
-const status = form.querySelector("[role=status]");
-let requestId = crypto.randomUUID();
-let lockedDraft = false;
-button.disabled = false;
+"use strict";
+const $ = (id) => document.getElementById(id);
+const nav = [...document.querySelectorAll("nav button")];
+const labels = { inbox: "Входящие", sent: "Отправленные", drafts: "Черновики", trash: "Корзина" };
+const shortDate = new Intl.DateTimeFormat("ru", { day: "numeric", month: "short" });
+const shortTime = new Intl.DateTimeFormat("ru", { hour: "2-digit", minute: "2-digit" });
+const fields = ["to", "subject", "body"];
+let folder = "inbox",
+  selected = null,
+  draft = null,
+  cursor = null,
+  listRequest = 0;
+let queue = Promise.resolve(),
+  saveTimer,
+  noticeTimer;
 
-form.addEventListener("submit", async event => {
-  event.preventDefault();
-  if (button.disabled) return;
-  button.disabled = true;
-  const fields = Array.from(form.querySelectorAll("input, textarea"));
-  const message = Object.fromEntries(new FormData(form));
-  fields.forEach(field => { field.readOnly = true; });
-  status.textContent = "Отправляем…";
+function notice(text) {
+  clearTimeout(noticeTimer);
+  $("notice").textContent = text;
+  noticeTimer = setTimeout(() => {
+    $("notice").textContent = "";
+  }, 8000);
+}
+function work(task) {
+  queue = queue.then(task).catch((err) => notice(err.message || "Не удалось выполнить действие."));
+  return queue;
+}
+async function api(path, data) {
+  let response, result;
   try {
-    const response = await fetch(lockedDraft ? "/status" : "/send", {
+    response = await fetch(path, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       redirect: "error",
-      body: JSON.stringify({ ...message, requestId })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
     });
-    const result = await response.json();
-    status.textContent = result.message;
-    if (result.state === "accepted") {
-      form.reset();
-      requestId = crypto.randomUUID();
-      lockedDraft = false;
-    } else if (result.state === "unknown") {
-      lockedDraft = true;
-    } else if (result.state === "missing") {
-      lockedDraft = false;
-    } else {
-      lockedDraft = false;
-      requestId = crypto.randomUUID();
-    }
+    result = await response.json();
   } catch {
-    lockedDraft = true;
-    status.textContent = "Нет подтверждения. Проверь соединение и нажми «Проверить отправку». Если сеанс истёк, войди в соседней вкладке.";
+    throw new Error("Нет связи с ящиком. Проверь соединение и при необходимости войди в соседней вкладке.");
+  }
+  if (!response.ok && !result.state)
+    throw Object.assign(new Error(result.message || "Не удалось открыть почту."), {
+      status: response.status
+    });
+  return result;
+}
+function node(tag, text, cls) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function paintSelection() {
+  for (const row of $("rows").querySelectorAll(".row"))
+    row.setAttribute("aria-current", String(row.dataset.id === selected?.id));
+}
+function makeRow(message) {
+  const row = node("button", "", message.unread ? "row unread" : "row");
+  row.dataset.id = message.id;
+  const head = node("div", "");
+  head.append(
+    node(
+      "span",
+      message.kind === "inbox"
+        ? message.name || message.sender || "Без отправителя"
+        : message.recipient || "Без получателя",
+      "who"
+    )
+  );
+  const when = new Date(message.stamp);
+  const time = node(
+    "time",
+    (when.toDateString() === new Date().toDateString() ? shortTime : shortDate).format(when)
+  );
+  time.dateTime = when.toISOString();
+  head.append(time);
+  row.append(head, node("strong", message.subject || "Без темы"), node("small", message.snippet || " "));
+  row.addEventListener("click", () => work(() => openMail(message.id)));
+  return row;
+}
+async function list(more = false) {
+  const current = ++listRequest;
+  const data = await api("/api/list", { folder, cursor: more ? cursor : null });
+  if (current !== listRequest) return;
+  if (!more) $("rows").replaceChildren();
+  for (const row of data.rows) $("rows").append(makeRow(row));
+  if (!$("rows").childElementCount) $("rows").append(node("p", "В этой папке пока нет писем.", "empty"));
+  cursor = data.next;
+  $("more").hidden = !cursor;
+  for (const button of nav)
+    button.querySelector("span").textContent = data.counts[button.dataset.folder] || "";
+  paintSelection();
+}
+function view(name) {
+  for (const id of ["editor", "reader", "idle"]) $(id).hidden = id !== name;
+  $("back").hidden = name === "idle";
+  document.body.classList.toggle("reading", name !== "idle");
+}
+function closeView() {
+  clearTimeout(saveTimer);
+  selected = draft = null;
+  view("idle");
+  paintSelection();
+}
+async function go(next) {
+  await save();
+  closeView();
+  folder = next;
+  $("folder-title").textContent = labels[next];
+  document.title = labels[next] + " · Mercy Games";
+  for (const button of nav) {
+    if (button.dataset.folder === next) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  }
+  $("rows").replaceChildren();
+  $("more").hidden = true;
+  cursor = null;
+  await list();
+}
+function lockEditor(lock) {
+  for (const id of fields) $(id).readOnly = lock;
+  $("discard").disabled = lock;
+  $("send").textContent = lock ? "Проверить отправку" : "Отправить";
+}
+function edit(row) {
+  selected = row;
+  draft = {
+    id: row.id,
+    version: row.version,
+    parent: row.parent || "",
+    attempt: row.attempt || "",
+    dirty: false
+  };
+  $("edit-title").textContent = row.parent ? "Ответ на письмо" : "Новое письмо";
+  $("to").value = row.recipient;
+  $("subject").value = row.subject;
+  $("body").value = row.body;
+  $("copy-draft").hidden = true;
+  lockEditor(Boolean(draft.attempt));
+  $("saved").textContent = draft.attempt ? "Ожидает подтверждения" : row.version ? "Сохранено" : "";
+  view("editor");
+  paintSelection();
+}
+async function save() {
+  clearTimeout(saveTimer);
+  while (draft?.dirty && !draft.attempt) {
+    const d = draft;
+    const values = Object.fromEntries(fields.map((id) => [id, $(id).value]));
+    $("saved").textContent = "Сохраняется…";
+    try {
+      const result = await api("/api/save", { id: d.id, version: d.version, parent: d.parent, ...values });
+      d.version = result.version;
+      d.dirty = fields.some((id) => values[id] !== $(id).value);
+      $("saved").textContent = d.dirty ? "Сохраняется…" : "Сохранено";
+    } catch (err) {
+      $("saved").textContent = "Не сохранено";
+      if (err.status === 409) $("copy-draft").hidden = false;
+      throw err;
+    }
+  }
+}
+function displayText(container, value) {
+  container.replaceChildren();
+  for (const part of value.split(/(https?:\/\/[^\s<>"\u0000-\u001f]+)/gi)) {
+    if (/^https?:\/\//i.test(part)) {
+      const link = node("a", part);
+      link.href = part;
+      link.target = "_blank";
+      link.rel = "noreferrer noopener";
+      container.append(link);
+    } else container.append(document.createTextNode(part));
+  }
+}
+async function openMail(id) {
+  await save();
+  const row = await api("/api/open", { id });
+  clearTimeout(saveTimer);
+  draft = null;
+  selected = row;
+  if (!row.trash && row.kind === "drafts") edit(row);
+  else {
+    view("reader");
+    $("read-subject").textContent = row.subject || "Без темы";
+    $("read-meta").textContent =
+      "От кого: " +
+      (row.name ? row.name + " <" + row.sender + ">" : row.sender) +
+      "\nКому: " +
+      (row.recipient || "—") +
+      "\n" +
+      new Date(row.stamp).toLocaleString("ru");
+    displayText($("read-body"), row.body);
+    $("source").hidden = row.kind !== "inbox";
+    $("attachment-names").textContent = row.names.length ? "Вложения: " + row.names.join(", ") : "";
+    $("download").href = "/original?id=" + encodeURIComponent(id);
+    $("reply").hidden = Boolean(row.trash) || row.kind === "drafts";
+    $("move").textContent = row.trash ? "Восстановить" : "В корзину";
+  }
+  const button = $("rows").querySelector('[data-id="' + id + '"]');
+  button?.classList.remove("unread");
+  paintSelection();
+}
+async function compose(parent = null) {
+  await save();
+  const recipient = parent
+    ? parent.kind === "inbox"
+      ? parent.replyTo || parent.sender
+      : parent.recipient
+    : "";
+  const subject = parent
+    ? (/^re:/i.test(parent.subject) ? parent.subject : "Re: " + parent.subject).slice(0, 200)
+    : "";
+  edit({ id: crypto.randomUUID(), version: 0, parent: parent?.id, recipient, subject, body: "" });
+  if (parent) {
+    draft.dirty = true;
+    await save();
+  }
+  $(parent ? "body" : "to").focus();
+}
+async function move() {
+  await save();
+  const row = selected;
+  if (!row) return;
+  if (!draft || draft.version)
+    await api("/api/move", { id: row.id, version: draft?.version ?? row.version, trash: !row.trash });
+  const saved = !draft || draft.version > 0;
+  closeView();
+  await list();
+  notice(
+    row.trash ? "Письмо восстановлено." : saved ? "Письмо перемещено в корзину." : "Пустой черновик закрыт."
+  );
+}
+async function send() {
+  if (!draft) return;
+  $("send").disabled = true;
+  try {
+    await save();
+    const d = draft;
+    const check = Boolean(d.attempt);
+    d.attempt ||= crypto.randomUUID();
+    lockEditor(true);
+    $("saved").textContent = check ? "Проверяется…" : "Отправляется…";
+    const result = await api(check ? "/status" : "/send", {
+      id: d.id,
+      version: d.version,
+      requestId: d.attempt
+    });
+    if (result.state === "accepted") {
+      closeView();
+      await go("sent");
+    } else if (result.state === "unknown") $("saved").textContent = "Ожидает подтверждения";
+    else {
+      d.attempt = "";
+      lockEditor(false);
+      $("saved").textContent = "Черновик сохранён";
+    }
+    notice(result.message);
+  } catch (err) {
+    if (draft?.attempt) $("saved").textContent = "Проверь статус отправки";
+    throw err;
   } finally {
-    fields.forEach(field => { field.readOnly = lockedDraft; });
-    button.textContent = lockedDraft ? "Проверить отправку" : "Отправить";
-    button.disabled = false;
+    $("send").disabled = false;
+  }
+}
+for (const button of nav) button.addEventListener("click", () => work(() => go(button.dataset.folder)));
+$("compose").addEventListener("click", () => work(() => compose()));
+$("reply").addEventListener("click", () => work(() => compose(selected)));
+$("move").addEventListener("click", () => work(move));
+$("discard").addEventListener("click", () => work(move));
+$("copy-draft").addEventListener("click", () =>
+  work(async () => {
+    const original = draft;
+    const copy = {
+      id: crypto.randomUUID(),
+      version: 0,
+      parent: original.parent,
+      recipient: $("to").value,
+      subject: $("subject").value,
+      body: $("body").value
+    };
+    edit(copy);
+    draft.dirty = true;
+    await save();
+    await list();
+  })
+);
+$("refresh").addEventListener("click", () =>
+  work(async () => {
+    await save();
+    await list();
+  })
+);
+$("more").addEventListener("click", () => work(() => list(true)));
+$("back").addEventListener("click", () => work(() => go(folder)));
+$("editor").addEventListener("input", () => {
+  if (!draft || draft.attempt) return;
+  draft.dirty = true;
+  $("saved").textContent = "Сохраняется…";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(
+    () =>
+      work(async () => {
+        await save();
+        await list();
+      }),
+    500
+  );
+});
+$("editor").addEventListener("submit", (e) => {
+  e.preventDefault();
+  work(send);
+});
+window.addEventListener("beforeunload", (e) => {
+  if (draft?.dirty) {
+    e.preventDefault();
+    e.returnValue = "";
   }
 });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && draft?.dirty) work(save);
+});
+setInterval(() => {
+  if (!document.hidden && !draft && $("rows").childElementCount <= 50) work(() => list());
+}, 45000);
+work(() => go("inbox"));

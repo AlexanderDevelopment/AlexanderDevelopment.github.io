@@ -1,46 +1,130 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-  <title>Написать письмо · Mercy Games</title>
-  <link rel="stylesheet" href="/mail.css">
-  <script src="/compose.js" defer></script>
-</head>
-<body>
-  <header class="app-bar">
-    <div class="brand">
-      <img src="https://mercygames.studio/assets/cinema/MercyGamesOriginal.png" width="613" height="255" alt="Mercy Games">
-      <span>Почта</span>
-    </div>
-    <a href="/cdn-cgi/access/logout">Выйти</a>
-  </header>
-  <main class="compose" aria-labelledby="compose-title">
-    <h1 id="compose-title">Новое письмо</h1>
-    <form method="post" action="/send">
-      <div class="fields">
-        <div class="field-row">
-          <span>От кого</span>
-          <span class="sender">alex@mercygames.studio</span>
-        </div>
-        <div class="field-row">
-          <label for="to">Кому</label>
-          <input id="to" name="to" type="email" maxlength="254" required autocomplete="off"
-                 autocapitalize="none" spellcheck="false" dir="auto">
-        </div>
-        <div class="field-row">
-          <label for="subject">Тема</label>
-          <input id="subject" name="subject" required maxlength="200" autocomplete="off" dir="auto">
-        </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <title>Почта · Mercy Games</title>
+    <link rel="stylesheet" href="/mail.css" />
+    <script defer src="/compose.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="inbox-icon" viewBox="0 0 24 24">
+          <path d="m3 13 3-8h12l3 8v6H3zM3 13h5l2 3h4l2-3h5" />
+        </symbol>
+        <symbol id="sent-icon" viewBox="0 0 24 24"><path d="m3 11 18-8-6 18-4-7-8-3zm8 3L21 3" /></symbol>
+        <symbol id="drafts-icon" viewBox="0 0 24 24">
+          <path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h6" />
+        </symbol>
+        <symbol id="trash-icon" viewBox="0 0 24 24">
+          <path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7" />
+        </symbol>
+        <symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20l-5 1zM14 6l4 4" /></symbol>
+        <symbol id="refresh-icon" viewBox="0 0 24 24">
+          <path d="M20 5v6h-6M4 19v-6h6M5 9a8 8 0 0 1 13-4l2 4M4 15l2 4a8 8 0 0 0 13-4" />
+        </symbol>
+        <symbol id="envelope" viewBox="0 0 24 24">
+          <rect x="2.5" y="5" width="19" height="14" rx="2" />
+          <path d="m3 6 9 7 9-7" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="top">
+      <div class="brand">
+        <svg aria-hidden="true"><use href="#envelope" /></svg>
+        <strong>Mercy Games</strong>
+        <span>Почта</span>
       </div>
-      <textarea id="body" name="body" aria-label="Сообщение" placeholder="Напишите сообщение…"
-                rows="8" maxlength="30000" required dir="auto"></textarea>
-      <div class="actions">
-        <button type="submit" disabled>Отправить</button>
-        <p role="status" aria-live="polite"></p>
-      </div>
-      <noscript>Для отправки письма включи JavaScript.</noscript>
-    </form>
-  </main>
-</body>
+      <a href="/cdn-cgi/access/logout">Выйти</a>
+    </header>
+    <main>
+      <aside>
+        <div class="account">alex@mercygames.studio</div>
+        <button class="primary compose" id="compose">
+          <svg><use href="#pen" /></svg>
+          Написать
+        </button>
+        <nav aria-label="Папки">
+          <button data-folder="inbox" aria-current="page">
+            <svg><use href="#inbox-icon" /></svg>
+            Входящие
+            <span></span>
+          </button>
+          <button data-folder="sent">
+            <svg><use href="#sent-icon" /></svg>
+            Отправленные
+            <span></span>
+          </button>
+          <button data-folder="drafts">
+            <svg><use href="#drafts-icon" /></svg>
+            Черновики
+            <span></span>
+          </button>
+          <button data-folder="trash">
+            <svg><use href="#trash-icon" /></svg>
+            Корзина
+            <span></span>
+          </button>
+        </nav>
+      </aside>
+      <section class="listpane" aria-labelledby="folder-title">
+        <div class="listhead">
+          <h1 id="folder-title">Входящие</h1>
+          <button class="icon" id="refresh" aria-label="Обновить папку" title="Обновить">
+            <svg><use href="#refresh-icon" /></svg>
+          </button>
+        </div>
+        <div id="rows"></div>
+        <button hidden id="more">Показать ещё</button>
+      </section>
+      <section class="detail" aria-label="Письмо">
+        <button id="back" class="back" hidden>← К списку</button>
+        <div id="idle">
+          <svg aria-hidden="true"><use href="#envelope" /></svg>
+          <p>Выбери письмо</p>
+        </div>
+        <article hidden id="reader">
+          <div class="toolbar">
+            <button id="reply">Ответить</button>
+            <button id="move">В корзину</button>
+          </div>
+          <h2 id="read-subject" dir="auto"></h2>
+          <div class="metadata" id="read-meta"></div>
+          <div class="body" id="read-body" dir="auto"></div>
+          <div class="original" hidden id="source">
+            <span id="attachment-names"></span>
+            <a id="download" download="message.eml">Скачать оригинал (.eml)</a>
+          </div>
+        </article>
+        <form hidden id="editor">
+          <h2 id="edit-title">Новое письмо</h2>
+          <div class="field">
+            <label for="to">Кому</label>
+            <input id="to" type="email" required maxlength="254" autocomplete="off" dir="auto" />
+          </div>
+          <div class="field">
+            <label for="subject">Тема</label>
+            <input id="subject" required maxlength="200" dir="auto" />
+          </div>
+          <textarea
+            id="body"
+            aria-label="Текст письма"
+            placeholder="Напиши сообщение…"
+            required
+            maxlength="30000"
+            dir="auto"
+          ></textarea>
+          <div class="toolbar">
+            <button type="submit" class="primary" id="send">Отправить</button>
+            <button type="button" id="discard">В корзину</button>
+            <button type="button" hidden id="copy-draft">Сохранить отдельным черновиком</button>
+            <small id="saved" role="status"></small>
+          </div>
+        </form>
+      </section>
+    </main>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <noscript>Для работы почты включи JavaScript.</noscript>
+  </body>
 </html>
