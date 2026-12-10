@@ -7,6 +7,12 @@ NAV|#about/Get-in-touch->#contact-form|header/Contact->#contact|public-email-and
 
 The homepage contact form in `index.html` submits to the Formspree endpoint `https://formspree.io/f/mbdqwpyg` with JavaScript `fetch`, so visitors stay on `mercygames.studio` until the request is accepted. The contact section also exposes the public contact email `alexander.gamedev34@gmail.com` as a visible `mailto:` link for direct outreach and search indexing.
 
+## Domain email forwarding
+
+MAIL|mercygames.studio|Cloudflare Email Routing/exact-address->verified studio Gmail|inbound only; replies use Gmail's sender address.
+OPS|Cloudflare/Compute/Email Service/Email Routing/mercygames.studio/Routing rules|check recipient+destination+Active; catch-all disabled.
+DNS|apex MX->route1.mx.cloudflare.net,route2.mx.cloudflare.net,route3.mx.cloudflare.net|direct domain mail is independent of Formspree and the homepage mailto link.
+
 ## Files
 
 - `index.html` contains the form markup, the public email link, and the Formspree endpoint. `assets/community.js` runs the anti-abuse checks and handles responses.
