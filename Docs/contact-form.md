@@ -16,6 +16,7 @@ DNS|apex MX->route1.mx.cloudflare.net,route2.mx.cloudflare.net,route3.mx.cloudfl
 ## Private outgoing mail
 
 ENTRY|https://mail.mercygames.studio/ -> Cloudflare Access/Cloudflare login -> mercy-studio-mail|all traffic / Mercy Games mail owner / exact Gmail address; Worker rechecks trusted ctx.access identity.
+UI|_mail/compose.html + mail.css|desktop: compact From/To/Subject rows, plain-text editor, send and status in footer|mobile <=42rem: full-width window grows to dynamic viewport; Russian labels.
 FLOW|_mail/compose.html -> same-origin POST /send -> owner Outbox -> SMTP2GO email/send|fixed sender alex@mercygames.studio; plain text; replies follow existing MX forwarding.
 STATE|SQLite Durable Object retains request ID, outcome and time only; seven-day deduplication (cleanup on use); /status never submits mail. Unknown delivery -> inspect SMTP2GO Activity before composing again.
 OPS|run from _mail: node --test worker.test.mjs (Node 22.15+) / wrangler deploy --config wrangler.jsonc|workers.dev and previews off|SMTP2GO_API_KEY via Worker secret only; verify sender with provider; preserve apex mail routing.

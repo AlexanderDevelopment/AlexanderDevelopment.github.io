@@ -2,26 +2,39 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <title>Написать письмо · Mercy Games</title>
   <link rel="stylesheet" href="/mail.css">
   <script src="/compose.js" defer></script>
 </head>
 <body>
-  <header>
-    <img src="https://mercygames.studio/assets/cinema/MercyGamesOriginal.png" width="613" height="255" alt="Mercy Games">
+  <header class="app-bar">
+    <div class="brand">
+      <img src="https://mercygames.studio/assets/cinema/MercyGamesOriginal.png" width="613" height="255" alt="Mercy Games">
+      <span>Почта</span>
+    </div>
     <a href="/cdn-cgi/access/logout">Выйти</a>
   </header>
-  <main>
-    <h1>Новое письмо</h1>
-    <div class="sender"><span>От кого</span> <b>alex@mercygames.studio</b></div>
+  <main class="compose" aria-labelledby="compose-title">
+    <h1 id="compose-title">Новое письмо</h1>
     <form method="post" action="/send">
-      <label for="to">Кому</label>
-      <input id="to" name="to" type="email" placeholder="name@example.com" maxlength="254" required autocomplete="off">
-      <label for="subject">Тема</label>
-      <input id="subject" name="subject" required maxlength="200" autocomplete="off">
-      <label for="body">Сообщение</label>
-      <textarea id="body" name="body" rows="9" maxlength="30000" required></textarea>
+      <div class="fields">
+        <div class="field-row">
+          <span>От кого</span>
+          <span class="sender">alex@mercygames.studio</span>
+        </div>
+        <div class="field-row">
+          <label for="to">Кому</label>
+          <input id="to" name="to" type="email" maxlength="254" required autocomplete="off"
+                 autocapitalize="none" spellcheck="false" dir="auto">
+        </div>
+        <div class="field-row">
+          <label for="subject">Тема</label>
+          <input id="subject" name="subject" required maxlength="200" autocomplete="off" dir="auto">
+        </div>
+      </div>
+      <textarea id="body" name="body" aria-label="Сообщение" placeholder="Напишите сообщение…"
+                rows="8" maxlength="30000" required dir="auto"></textarea>
       <div class="actions">
         <button type="submit" disabled>Отправить</button>
         <p role="status" aria-live="polite"></p>
