@@ -1,0 +1,45 @@
+const form = document.querySelector("form");
+const button = form.querySelector("button");
+const status = form.querySelector("[role=status]");
+let requestId = crypto.randomUUID();
+let lockedDraft = false;
+button.disabled = false;
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (button.disabled) return;
+  button.disabled = true;
+  const fields = Array.from(form.querySelectorAll("input, textarea"));
+  const message = Object.fromEntries(new FormData(form));
+  fields.forEach(field => { field.readOnly = true; });
+  status.textContent = "Отправляем…";
+  try {
+    const response = await fetch(lockedDraft ? "/status" : "/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      redirect: "error",
+      body: JSON.stringify({ ...message, requestId })
+    });
+    const result = await response.json();
+    status.textContent = result.message;
+    if (result.state === "accepted") {
+      form.reset();
+      requestId = crypto.randomUUID();
+      lockedDraft = false;
+    } else if (result.state === "unknown") {
+      lockedDraft = true;
+    } else if (result.state === "missing") {
+      lockedDraft = false;
+    } else {
+      lockedDraft = false;
+      requestId = crypto.randomUUID();
+    }
+  } catch {
+    lockedDraft = true;
+    status.textContent = "Нет подтверждения. Проверь соединение и нажми «Проверить отправку». Если сеанс истёк, войди в соседней вкладке.";
+  } finally {
+    fields.forEach(field => { field.readOnly = lockedDraft; });
+    button.textContent = lockedDraft ? "Проверить отправку" : "Отправить";
+    button.disabled = false;
+  }
+});

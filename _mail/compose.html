@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Написать письмо · Mercy Games</title>
+  <link rel="stylesheet" href="/mail.css">
+  <script src="/compose.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="https://mercygames.studio/assets/cinema/MercyGamesOriginal.png" width="613" height="255" alt="Mercy Games">
+    <a href="/cdn-cgi/access/logout">Выйти</a>
+  </header>
+  <main>
+    <h1>Новое письмо</h1>
+    <div class="sender"><span>От кого</span> <b>alex@mercygames.studio</b></div>
+    <form method="post" action="/send">
+      <label for="to">Кому</label>
+      <input id="to" name="to" type="email" placeholder="name@example.com" maxlength="254" required autocomplete="off">
+      <label for="subject">Тема</label>
+      <input id="subject" name="subject" required maxlength="200" autocomplete="off">
+      <label for="body">Сообщение</label>
+      <textarea id="body" name="body" rows="9" maxlength="30000" required></textarea>
+      <div class="actions">
+        <button type="submit" disabled>Отправить</button>
+        <p role="status" aria-live="polite"></p>
+      </div>
+      <noscript>Для отправки письма включи JavaScript.</noscript>
+    </form>
+  </main>
+</body>
+</html>

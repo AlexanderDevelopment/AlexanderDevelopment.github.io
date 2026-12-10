@@ -1,0 +1,15 @@
+{
+  "name": "mercy-studio-mail",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "mail.mercygames.studio", "custom_domain": true, "zone_id": "dae9a14ca0b05c351908b55ab03858ac" }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "OUTBOX", "class_name": "Outbox" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Outbox"] }],
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.txt"], "fallthrough": true }]
+}
